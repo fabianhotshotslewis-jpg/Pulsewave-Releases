@@ -1,7 +1,7 @@
 {
-  "sha256": "7a8363b1607a1dbcda5c2f7df71baae6a2e3a82cbb856ebbee13f52cd8c7be42",
-  "size": 1139279,
+  "sha256": "b7700634b4fdee554f99d70558e3b76b07d578ef5333526277e7872b363b5e9a",
+  "size": 1140063,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-05T18:07:21+00:00",
-  "notes": "Live streaming to Shoutcast and Icecast (needs the new PulseWave app 1.2). Server settings remembered."
+  "publishedAt": "2026-12-05T19:20:38+00:00",
+  "notes": "Fix: a stream that keeps trying to connect can now be stopped (Stop button), and the reason is shown in full."
 }
