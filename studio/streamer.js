@@ -230,3 +230,130 @@ class Streamer extends EventEmitter {
 }
 
 module.exports = { Streamer };
+
+// ---------------------------------------------------------------------------
+// YouTube / Facebook / Twitch live: the page sends a WebM (picture + on-air mix),
+// ffmpeg turns it into H.264 + AAC in FLV and pushes it to the RTMP(S) server.
+// ---------------------------------------------------------------------------
+const { spawn } = require('child_process');
+
+class SocialStreamer extends EventEmitter {
+  constructor(ffmpegPath) {
+    super();
+    this.ffmpeg = ffmpegPath || 'ffmpeg';
+    this.proc = null;
+    this.want = false;
+    this.cfg = null;
+    this.state = 'idle';
+    this.spawns = 0;
+    this.retryTimer = null;
+    this.lastErr = '';
+    this.lastEmit = 0;
+  }
+
+  status(state, text, extra) {
+    this.state = state;
+    this.emit('status', Object.assign({ state, text }, extra || {}));
+  }
+
+  start(cfg) {
+    this.stop(true);
+    this.cfg = Object.assign({ url: '', key: '', copy: false, vbr: 2000000, platform: 'YouTube Live' }, cfg || {});
+    this.want = true;
+    this.spawns = 0;
+    this.launch();
+  }
+
+  target() {
+    const url = String(this.cfg.url || '').trim().replace(/\/+$/, '');
+    const key = String(this.cfg.key || '').trim();
+    return key ? `${url}/${key}` : url;
+  }
+
+  launch() {
+    if (!this.want) return;
+    const c = this.cfg;
+    const kbps = Math.round((Number(c.vbr) || 2000000) / 1000);
+    const video = c.copy
+      ? ['-c:v', 'copy']
+      : ['-c:v', 'libx264', '-preset', 'veryfast', '-tune', 'zerolatency', '-pix_fmt', 'yuv420p', '-r', '30', '-g', '60', '-keyint_min', '60',
+         '-sc_threshold', '0', '-b:v', `${kbps}k`, '-maxrate', `${kbps}k`, '-bufsize', `${kbps * 2}k`];
+    const args = ['-hide_banner', '-loglevel', 'info', '-fflags', '+genpts', '-thread_queue_size', '1024', '-f', 'webm', '-i', 'pipe:0',
+      ...video, '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2', '-f', 'flv', '-flvflags', 'no_duration_filesize', this.target()];
+    this.spawns += 1;
+    this.lastErr = '';
+    let proc;
+    try {
+      proc = spawn(this.ffmpeg, args, { windowsHide: true });
+    } catch (e) {
+      return this.status('error', `Video sender could not start: ${e.message}`);
+    }
+    this.proc = proc;
+    // a reconnect needs a fresh WebM header from the page
+    this.status('connecting', `Connecting to ${c.platform}…`, { restartEncoder: this.spawns > 1 });
+    proc.stdin.on('error', () => {});
+    let buf = '';
+    proc.stderr.on('data', (d) => {
+      buf += d.toString();
+      const lines = buf.split(/\r|\n/);
+      buf = lines.pop();
+      for (const line of lines) this.readLine(line);
+    });
+    proc.on('error', (e) => {
+      this.lastErr = e.code === 'ENOENT' ? 'the video sender (ffmpeg) is missing — reinstall the PulseWave app' : e.message;
+    });
+    proc.on('exit', () => {
+      if (this.proc !== proc) return;
+      this.proc = null;
+      if (!this.want) return this.status('idle', 'Off');
+      const why = this.lastErr || 'the connection ended';
+      this.status('retrying', `${why} — trying again in 5 s`);
+      clearTimeout(this.retryTimer);
+      this.retryTimer = setTimeout(() => this.launch(), 5000);
+    });
+  }
+
+  readLine(line) {
+    const l = String(line || '').trim();
+    if (!l) return;
+    const key = String((this.cfg && this.cfg.key) || '');
+    const safe = key ? l.split(key).join('••••') : l;
+    if (/^frame=\s*\d+|^size=\s*\d+/.test(l)) {
+      const fps = (l.match(/fps=\s*([\d.]+)/) || [])[1];
+      const br = (l.match(/bitrate=\s*([\d.]+)kbits/) || [])[1];
+      const now = Date.now();
+      if (this.state !== 'live' || now - this.lastEmit > 3000) {
+        this.lastEmit = now;
+        this.status('live', `LIVE on ${this.cfg.platform}${fps ? ` · ${Math.round(fps)} fps` : ''}${br ? ` · ${Math.round(br)} kbps` : ''}`);
+      }
+      return;
+    }
+    if (/403|Forbidden|Unauthorized|401/.test(l)) this.lastErr = `${this.cfg.platform} refused the stream: check the stream key (and that live streaming is enabled on the channel)`;
+    else if (/Connection refused|Connection timed out|Operation timed out|Network is unreachable/i.test(l)) this.lastErr = `cannot reach ${this.cfg.platform}: check the internet connection and the Stream URL`;
+    else if (/Failed to resolve|Name or service not known|getaddrinfo/i.test(l)) this.lastErr = 'the Stream URL address was not found';
+    else if (/Broken pipe|Input\/output error|end of file/i.test(l)) this.lastErr = this.lastErr || `${this.cfg.platform} closed the connection`;
+    else if (/Error|error|Invalid/.test(l) && !this.lastErr) this.lastErr = safe.slice(0, 120);
+  }
+
+  write(buf) {
+    const p = this.proc;
+    if (!p || !p.stdin || !p.stdin.writable) return false;
+    if (p.stdin.writableLength > 16 * 1024 * 1024) return false; // network far too slow: drop rather than run out of memory
+    p.stdin.write(buf);
+    return true;
+  }
+
+  stop(silent) {
+    this.want = false;
+    clearTimeout(this.retryTimer);
+    const p = this.proc;
+    this.proc = null;
+    if (p) {
+      try { p.stdin.end(); } catch (e) {}
+      setTimeout(() => { try { p.kill('SIGKILL'); } catch (e) {} }, 2500);
+    }
+    if (!silent) this.status('idle', 'Off');
+  }
+}
+
+module.exports.SocialStreamer = SocialStreamer;
