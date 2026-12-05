@@ -1,7 +1,7 @@
 {
-  "sha256": "ddcfc5676fa381aaf492326545a78d31e2d7fc32e079a9abb885437e24d6f25c",
-  "size": 950893,
+  "sha256": "386ba0f8466be27f4f6dc05c1ab033f523733004d3be77d3e9e2c2ff61d35bf9",
+  "size": 957679,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-05T16:40:45+00:00",
-  "notes": "New: AI Programme Director writes your whole rotation (dayparts, news, ads, host breaks, weekend specials). Scratching now follows your hand exactly."
+  "publishedAt": "2026-12-05T16:59:25+00:00",
+  "notes": "Fix: the AI voice can now be stopped at any time (Stop button), Talk Now/Speak always respond, and you can change the AI voice right in the AI panel."
 }
