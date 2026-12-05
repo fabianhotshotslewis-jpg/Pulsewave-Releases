@@ -1,7 +1,7 @@
 {
-  "sha256": "df8c6db5900560618e2578bbd8bd3d1cf9e4a95b09145c4d25fa44db5700ea1a",
-  "size": 877026,
+  "sha256": "a58e70a9fa93a5c29158d8b11f3e869d9ed703feb10a459e2a5f79bac7ecf607",
+  "size": 923462,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-05T02:28:15+00:00",
-  "notes": "Windows app options (start with Windows, keep awake, updates) now live in Settings \u2192 Backup, Restore & App."
+  "publishedAt": "2026-12-05T15:42:27+00:00",
+  "notes": "New: Voice Lab. Clone your own and your presenters' voices (with permission) for the AI host, free on this computer. Settings \u2192 AI Brain, News & Voices."
 }
