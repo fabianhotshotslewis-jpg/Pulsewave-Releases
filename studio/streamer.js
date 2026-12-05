@@ -357,3 +357,81 @@ class SocialStreamer extends EventEmitter {
 }
 
 module.exports.SocialStreamer = SocialStreamer;
+
+// Restream: radio servers rarely send CORS headers, so a web page can play their audio
+// but not mix it into the broadcast. The app adds the header so outside stations can be
+// mixed and sent out to listeners. (Lives here so it arrives with automatic updates.)
+if (!global.__pwCorsRelay) {
+  global.__pwCorsRelay = true;
+  try {
+    const { app, session } = require('electron');
+    app.whenReady().then(() => {
+      session.defaultSession.webRequest.onHeadersReceived((details, callback) => {
+        const h = details.responseHeaders || {};
+        if (!/^https?:/i.test(details.url) || details.resourceType === 'mainFrame') return callback({ responseHeaders: h });
+        const has = Object.keys(h).some((k) => k.toLowerCase() === 'access-control-allow-origin');
+        if (!has) h['Access-Control-Allow-Origin'] = ['*'];
+        callback({ responseHeaders: h });
+      });
+    });
+  } catch (e) {}
+}
+
+// Restream relay: old Shoutcast servers answer "ICY 200 OK", which the app's browser engine
+// refuses. This tiny local relay (127.0.0.1 only) fetches the station and hands it to the
+// Studio as normal HTTP audio. Studio uses http://127.0.0.1:47291/relay?u=<stream url>
+const RELAY_PORT = 47291;
+function relayFetch(target, res, hops = 0) {
+  let u;
+  try { u = new URL(target); } catch (e) { res.writeHead(400); return res.end('bad url'); }
+  if (!/^https?:$/.test(u.protocol)) { res.writeHead(400); return res.end('bad url'); }
+  const secure = u.protocol === 'https:';
+  const port = Number(u.port) || (secure ? 443 : 80);
+  const opts = { host: u.hostname, port, servername: u.hostname };
+  const sock = secure ? tls.connect(opts) : net.connect(opts);
+  let head = Buffer.alloc(0), started = false;
+  const fail = (code, msg) => { try { if (!res.headersSent) { res.writeHead(code, { 'Access-Control-Allow-Origin': '*' }); res.end(msg); } else res.end(); } catch (e) {} sock.destroy(); };
+  sock.setTimeout(10000, () => { if (!started) fail(504, 'station did not answer'); });
+  sock.on(secure ? 'secureConnect' : 'connect', () => {
+    sock.write(`GET ${u.pathname || '/'}${u.search} HTTP/1.0\r\nHost: ${u.host}\r\nUser-Agent: Mozilla/5.0 PulseWave/1.0\r\nAccept: */*\r\nIcy-MetaData: 0\r\nConnection: close\r\n\r\n`);
+  });
+  sock.on('data', (chunk) => {
+    if (started) { if (!res.write(chunk)) { sock.pause(); res.once('drain', () => sock.resume()); } return; }
+    head = Buffer.concat([head, chunk]);
+    let end = head.indexOf('\r\n\r\n'), sep = 4;
+    if (end < 0) { end = head.indexOf('\n\n'); sep = 2; }
+    if (end < 0) { if (head.length > 16384) fail(502, 'bad answer'); return; }
+    const lines = head.slice(0, end).toString('latin1').split(/\r?\n/);
+    const code = Number((lines[0].match(/^(?:ICY|HTTP\/\d(?:\.\d)?)\s+(\d{3})/i) || [])[1] || 0);
+    const hdr = {};
+    lines.slice(1).forEach((l) => { const i = l.indexOf(':'); if (i > 0) hdr[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim(); });
+    if (code >= 300 && code < 400 && hdr.location && hops < 4) { sock.destroy(); return relayFetch(new URL(hdr.location, u).href, res, hops + 1); }
+    if (code !== 200) return fail(502, 'station answered ' + (lines[0] || '').slice(0, 60));
+    // audio only, so the relay can't be used to read web pages or devices on the network
+    const ct = (hdr['content-type'] || '').toLowerCase();
+    if (!/^icy/i.test(lines[0]) && !/^(audio\/|application\/ogg|application\/(x-)?mpegurl|video\/mp2t)/.test(ct)) return fail(415, 'not an audio stream');
+    started = true; sock.setTimeout(0);
+    res.writeHead(200, { 'Content-Type': hdr['content-type'] || 'audio/mpeg', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-cache' });
+    const body = head.slice(end + sep);
+    if (body.length) res.write(body);
+  });
+  sock.on('error', () => fail(502, 'could not reach station'));
+  sock.on('close', () => { try { res.end(); } catch (e) {} });
+  res.on('close', () => sock.destroy());
+}
+if (!global.__pwRelay) {
+  global.__pwRelay = true;
+  try {
+    const srv = http.createServer((req, res) => {
+      const m = (req.url || '').match(/^\/relay\?u=(.+)$/);
+      if (req.method === 'OPTIONS') { res.writeHead(204, { 'Access-Control-Allow-Origin': '*' }); return res.end(); }
+      if (!m) { res.writeHead(404); return res.end(); }
+      // only the Studio (a local file page) may use it, not websites open in a browser
+      const origin = req.headers.origin;
+      if (origin && origin !== 'null' && !/^file:/.test(origin)) { res.writeHead(403); return res.end(); }
+      relayFetch(decodeURIComponent(m[1]), res);
+    });
+    srv.on('error', () => {});
+    srv.listen(RELAY_PORT, '127.0.0.1');
+  } catch (e) {}
+}

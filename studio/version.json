@@ -1,11 +1,11 @@
 {
-  "sha256": "73c308c3a018928a3ad125ad805c4e00f2effb42cf6232bc170966b5061a39c5",
-  "size": 1193552,
+  "sha256": "ebc8f638c80fc225b63a7bdcc6ba7697a9ac0f9b5d2ebf4842618f03759bdff4",
+  "size": 1194516,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-05T23:08:35+00:00",
-  "notes": "Your field reporter on TV 1 now goes out on YouTube: full screen, side by side with you, or on the newsroom video wall",
+  "publishedAt": "2026-12-05T23:24:53+00:00",
+  "notes": "Restream: outside radio stations now go out to your listeners, including old Shoutcast stations",
   "streamer": {
-    "sha256": "dcbba6fe89af886869dd199fb5b9bf430f6b396b03d00d57692d4806922dab15",
+    "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
   }
 }
