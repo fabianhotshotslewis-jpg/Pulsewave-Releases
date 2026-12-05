@@ -1,9 +1,9 @@
 {
-  "sha256": "f59fc472ae2abfc4fc8212f3048e3ddc3b271503985578d17f8cc641137edf2e",
-  "size": 1188787,
+  "sha256": "73c308c3a018928a3ad125ad805c4e00f2effb42cf6232bc170966b5061a39c5",
+  "size": 1193552,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-05T22:17:14+00:00",
-  "notes": "Fix: the TV studio panel's Cam On / Go Live buttons are visible again.",
+  "publishedAt": "2026-12-05T23:08:35+00:00",
+  "notes": "Your field reporter on TV 1 now goes out on YouTube: full screen, side by side with you, or on the newsroom video wall",
   "streamer": {
     "sha256": "dcbba6fe89af886869dd199fb5b9bf430f6b396b03d00d57692d4806922dab15",
     "file": "streamer.js"
