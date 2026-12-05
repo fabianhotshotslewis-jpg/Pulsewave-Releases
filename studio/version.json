@@ -1,7 +1,7 @@
 {
-  "sha256": "3f5ad97011cfa22997cdd12294546c6b8b1800a389024c2d8e8dd857295433c7",
-  "size": 873796,
+  "sha256": "df8c6db5900560618e2578bbd8bd3d1cf9e4a95b09145c4d25fa44db5700ea1a",
+  "size": 877026,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-05T02:04:34+00:00",
-  "notes": "Duplicate songs allowed in the Master List, scratchable decks with Pull Up, Backup & Restore, and automatic return to air after a restart."
+  "publishedAt": "2026-12-05T02:28:15+00:00",
+  "notes": "Windows app options (start with Windows, keep awake, updates) now live in Settings \u2192 Backup, Restore & App."
 }
