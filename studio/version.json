@@ -1,7 +1,7 @@
 {
-  "sha256": "a58e70a9fa93a5c29158d8b11f3e869d9ed703feb10a459e2a5f79bac7ecf607",
-  "size": 923462,
+  "sha256": "9873f338a127be1d9f697e9713a7ce2acd506b321d35659e4ee9ee236b9bc9da",
+  "size": 931123,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-05T15:42:27+00:00",
-  "notes": "New: Voice Lab. Clone your own and your presenters' voices (with permission) for the AI host, free on this computer. Settings \u2192 AI Brain, News & Voices."
+  "publishedAt": "2026-12-05T16:22:23+00:00",
+  "notes": "Voice Lab: design brand-new voices from a description (gender, pitch, age, tone, speed, accent) and set each voice's speaking speed."
 }
