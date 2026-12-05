@@ -1,9 +1,9 @@
 {
-  "sha256": "b7700634b4fdee554f99d70558e3b76b07d578ef5333526277e7872b363b5e9a",
-  "size": 1140063,
+  "sha256": "7607d6f375d3ea817556fbbc0c541853cb7bb80addd2f4f863aa44eeff5d0b78",
+  "size": 1145847,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-05T19:37:08+00:00",
-  "notes": "Stream connection fix for Caster.fm and other Icecast servers. Stream connection code now updates itself.",
+  "publishedAt": "2026-12-05T21:29:14+00:00",
+  "notes": "Cloned AI voices now start talking much sooner, and the voice engine loads in the background when PulseWave opens.",
   "streamer": {
     "sha256": "17867c0e488a1e6ea946dbc5a5ae7ede56acbba26d70998376e690398470b5bd",
     "file": "streamer.js"
