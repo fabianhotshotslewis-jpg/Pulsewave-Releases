@@ -1,9 +1,9 @@
 {
-  "sha256": "cc53226d53a986f0c2240d41034a37f2c8311155d9b8d21cc018e1935d15210d",
-  "size": 1610699,
+  "sha256": "c7f72158610dab356f91b2647ef0f2216822bec6c0e4966f161228c6b6761e22",
+  "size": 1626926,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-06T01:07:42+00:00",
-  "notes": "Restream: BBC stations now work \u2014 paste a BBC Sounds link or type e.g. BBC World Service",
+  "publishedAt": "2026-12-06T01:33:36+00:00",
+  "notes": "News Schedule: pull a stream (e.g. BBC) at set times like 12:00 and 5:00, then back to the music",
   "streamer": {
     "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
