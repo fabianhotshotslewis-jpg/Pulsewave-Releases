@@ -1,9 +1,9 @@
 {
-  "sha256": "c95f1a51a69963eea741d0335b25e998acc09e2575d4c158725cbfa5e3d80707",
-  "size": 1653930,
+  "sha256": "ae2b55e317377924fe07edaaeefbaec747c2c4ad79fd75beea4e877411340495",
+  "size": 1655892,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-06T02:00:58+00:00",
-  "notes": "AI host now does trivia, on this day in history, business and world news by itself",
+  "publishedAt": "2026-12-06T02:28:46+00:00",
+  "notes": "Fix: typing Nationwide now pulls the Nationwide 90FM stream",
   "streamer": {
     "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
