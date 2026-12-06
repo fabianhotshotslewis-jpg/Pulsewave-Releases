@@ -1,9 +1,9 @@
 {
-  "sha256": "c7f72158610dab356f91b2647ef0f2216822bec6c0e4966f161228c6b6761e22",
-  "size": 1626926,
+  "sha256": "1d948909d0744c4db50a50fd834eb642e660cab42d3e60313aa3557540fd9b83",
+  "size": 1636094,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-06T01:33:36+00:00",
-  "notes": "News Schedule: pull a stream (e.g. BBC) at set times like 12:00 and 5:00, then back to the music",
+  "publishedAt": "2026-12-06T01:55:46+00:00",
+  "notes": "News Schedule: smart end at the first break after a minimum; type Nationwide to pull Nationwide 90FM",
   "streamer": {
     "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
