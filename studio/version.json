@@ -1,9 +1,9 @@
 {
-  "sha256": "aeb0f670a8b2d9af37b5f073eb110ca53dc2b31dfe6f01d94d2748cff31d0df9",
-  "size": 1657229,
+  "sha256": "419ecb13bc87692a600fae3a15e3b7d97fd0ce1e5ef2c014373b9d7f6303c832",
+  "size": 1657252,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-06T02:45:01+00:00",
-  "notes": "BBC streams fixed; restream section no longer grows as you add stations",
+  "publishedAt": "2026-12-06T02:51:13+00:00",
+  "notes": "BBC: back to the stream address that worked first",
   "streamer": {
     "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
