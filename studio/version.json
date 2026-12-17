@@ -1,9 +1,9 @@
 {
-  "sha256": "0b7254b7e2cf170a479c5a7b035479a0f346a02a8ce1b28daf6d7a36661ef5a9",
-  "size": 1669340,
+  "sha256": "befc21705df251f4f77ae3bf2a8b344676a944298f4e3000b40cba72d661e0c0",
+  "size": 1669804,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-17T23:08:20+00:00",
-  "notes": "Island said right, newsroom headlines, top-of-hour ID, restream fades the music, carts keep their files",
+  "publishedAt": "2026-12-17T23:15:42+00:00",
+  "notes": "Voice says I-land Wave Radio",
   "streamer": {
     "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
