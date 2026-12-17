@@ -1,9 +1,9 @@
 {
-  "sha256": "2d414a47116acbbb1d700e3da8c070fca8a85462656011a8e56fe5473952988f",
-  "size": 1670755,
+  "sha256": "5a3234699e57962a74b8fc75cfa14dcaed0b840679ef8a2d475776bb3a658f04",
+  "size": 1671278,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-17T23:16:47+00:00",
-  "notes": "News Now always reads the news",
+  "publishedAt": "2026-12-17T23:19:42+00:00",
+  "notes": "Shows the Studio version in Settings",
   "streamer": {
     "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
