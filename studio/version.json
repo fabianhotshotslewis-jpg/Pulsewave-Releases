@@ -1,9 +1,9 @@
 {
-  "sha256": "5a3234699e57962a74b8fc75cfa14dcaed0b840679ef8a2d475776bb3a658f04",
-  "size": 1671278,
+  "sha256": "0c4ed1dcdae5f378c8cc7535813918b603005370429c01f7b5bb4146e25b8130",
+  "size": 1673683,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-17T23:19:42+00:00",
-  "notes": "Shows the Studio version in Settings",
+  "publishedAt": "2026-12-17T23:24:24+00:00",
+  "notes": "News: Nationwide first, feeds retry properly, each feed shows if it's working",
   "streamer": {
     "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
