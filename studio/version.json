@@ -1,9 +1,9 @@
 {
-  "sha256": "0c4ed1dcdae5f378c8cc7535813918b603005370429c01f7b5bb4146e25b8130",
-  "size": 1673683,
+  "sha256": "4df96863c1f34ea064935b57189d30bcece8eb59ac95f7a2ccb5dd5446138a44",
+  "size": 1675288,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-17T23:24:24+00:00",
-  "notes": "News: Nationwide first, feeds retry properly, each feed shows if it's working",
+  "publishedAt": "2026-12-17T23:32:16+00:00",
+  "notes": "Island Wave said smoothly, no pause",
   "streamer": {
     "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
