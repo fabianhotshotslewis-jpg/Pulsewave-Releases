@@ -1,9 +1,9 @@
 {
-  "sha256": "419ecb13bc87692a600fae3a15e3b7d97fd0ce1e5ef2c014373b9d7f6303c832",
-  "size": 1657252,
+  "sha256": "0b7254b7e2cf170a479c5a7b035479a0f346a02a8ce1b28daf6d7a36661ef5a9",
+  "size": 1669340,
   "pack": "latest.pwpack",
-  "publishedAt": "2026-12-06T02:51:13+00:00",
-  "notes": "BBC: back to the stream address that worked first",
+  "publishedAt": "2026-12-17T23:08:20+00:00",
+  "notes": "Island said right, newsroom headlines, top-of-hour ID, restream fades the music, carts keep their files",
   "streamer": {
     "sha256": "dbe3e67fcc1943780a50100c8d3e6dbf60e668e5afb42dd307363a6e6e7f2084",
     "file": "streamer.js"
